@@ -1,0 +1,6 @@
+User-agent: *
+Allow: /
+Disallow: /audit/
+Disallow: /backup-
+
+Sitemap: https://davidlmembershipcost.co.uk/sitemap.xml
