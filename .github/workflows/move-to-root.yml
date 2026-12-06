@@ -1,0 +1,29 @@
+name: Move site files to root
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  move:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repo
+        uses: actions/checkout@v4
+
+      - name: Move files to root
+        run: |
+          shopt -s dotglob
+          mv david-lloyd-new-site-v29/* ./
+          rmdir david-lloyd-new-site-v29
+          ls -la
+
+      - name: Commit and push
+        run: |
+          git config user.name "github-actions"
+          git config user.email "github-actions@github.com"
+          git add -A
+          git commit -m "Move site files to repo root" || echo "Nothing to commit"
+          git push
